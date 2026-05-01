@@ -1,5 +1,7 @@
 const express = require("express");
 const app = express();
+const connectDB = require("./config/db");
+connectDB();
 require("dotenv").config();
 
 app.use(express.json());
