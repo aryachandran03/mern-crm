@@ -1,12 +1,20 @@
 require("dotenv").config();
+
 const express = require("express");
-const app = express();
+const cors = require("cors");
 const connectDB = require("./config/db");
+
+const app = express();
+
 connectDB();
 
-console.log("MONGO:", process.env.MONGO_URI);
+app.use(cors({
+  origin: "http://localhost:5174",
+  credentials: true
+}));
 
 app.use(express.json());
+
 app.use("/api/users", require("./routes/UserRoutes"));
 app.use("/api/customers", require("./routes/CustomerRoutes"));
 
@@ -14,4 +22,6 @@ app.get("/", (req, res) => {
   res.send("API Running...");
 });
 
-app.listen(5000, () => console.log("Server running"));
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => console.log(`Server running on ${PORT}`));
